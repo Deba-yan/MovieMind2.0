@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieMind2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="main">
+            <nav>
+                <a class="logo" href="/" aria-label="MovieMind2.0 home">MOVIEMIND<span>2.0</span></a>
+                <div class="nav-right">
+                    <div class="lang-box">
+                        <img src="assets/lang-image.svg" alt="">
+                        <select class="lang-select" aria-label="Language">
+                            <option value="en">English</option>
+                            <option value="hi">हिन्दी</option>
+                        </select>
+                    </div>
+                    <button class="btn red" id="signInBtn">Sign In</button>
+                </div>
+            </nav>
+            <div class="hero">
+                <span data-i18n="h1">Unlimited movies, shows, and more</span>
+                <span data-i18n="h2">Starts at ₹149. Cancel at any time.</span>
+                <span data-i18n="h3">Ready to watch? Enter your email to create or restart your membership.</span>
+                <form class="email-form" novalidate>
+                    <input type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address">
+                    <button class="btn red-sm" type="submit"><span data-i18n="cta">Get Started</span> &gt;</button>
+                </form>
+                <div class="form-error" role="alert"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search movies & trailers -->
+    <div class="container search-container">
+        <form class="search-form" id="landingSearchForm" role="search">
+            <input type="search" id="landingSearchInput" placeholder="Search old or new movies & trailers (e.g. Amazing Spider-Man, Inception, Avengers)..." aria-label="Search movies and trailers">
+            <button class="btn red search-btn" type="submit" data-i18n="searchBtn">Search</button>
+            <button class="btn dark-btn search-clear" id="landingSearchClear" type="button" hidden data-i18n="clearBtn">Clear</button>
+        </form>
+        <div class="search-results" id="landingSearchResults" hidden>
+            <div class="section-head">
+                <div class="title sub" id="landingSearchHeading">Search Results</div>
+                <span class="hint" data-i18n="tapHint">Tap any movie to watch trailer</span>
+            </div>
+            <div class="grid search-grid" id="landingSearchGrid"></div>
+        </div>
+    </div>
+
+    <!-- Trending -->
+    <div class="container">
+        <div class="section-head">
+            <div class="title" data-i18n="trending">Trending Now</div>
+            <span class="hint" data-i18n="tapHint">Tap any movie to watch trailer</span>
+        </div>
+        <div class="slider" id="slider"></div>
+    </div>
+
+    <!-- Latest Movies -->
+    <div class="container">
+        <div class="section-head">
+            <div class="title" data-i18n="latest">Latest Movies (2026)</div>
+            <span class="hint" data-i18n="tapHint">Tap any movie to watch trailer</span>
+        </div>
+        <div class="latest-slider" id="latestSlider"></div>
+    </div>
+
+    <!-- Classic & Old Movies -->
+    <div class="container">
+        <div class="section-head">
+            <div class="title" data-i18n="classics">Classic &amp; Old Movies</div>
+            <span class="hint" data-i18n="tapHint">Tap any movie to watch trailer</span>
+        </div>
+        <div class="latest-slider" id="classicsSlider"></div>
+    </div>
+
+    <!-- More reasons to join -->
+    <div class="container2">
+        <div class="title" data-i18n="reasons">More reasons to join</div>
+        <div class="section" id="features"></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="container3">
+        <div class="title" data-i18n="faq">Frequently Asked Questions</div>
+        <div id="faqList"></div>
+    </div>
+
+    <div class="container4">
+        <span data-i18n="h3">Ready to watch? Enter your email to create or restart your membership.</span>
+        <form class="email-form" novalidate>
+            <input type="email" name="email" placeholder="Email address" autocomplete="email" aria-label="Email address">
+            <button class="btn red-sm" type="submit"><span data-i18n="cta">Get Started</span> &gt;</button>
+        </form>
+        <div class="form-error" role="alert"></div>
+
+        <footer>
+            <div class="call">Question? Call <a href="tel:0008009191743">000-800-919-1743</a></div>
+            <div class="footer-grid">
+                <div class="foot">
+                    <a href="#">FAQ</a>
+                    <a href="#">Investor Relations</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Speed Test</a>
+                </div>
+                <div class="foot">
+                    <a href="#">Help Centre</a>
+                    <a href="#">Jobs</a>
+                    <a href="#">Cookie Preferences</a>
+                    <a href="#">Legal Notices</a>
+                </div>
+                <div class="foot">
+                    <a href="#">Account</a>
+                    <a href="#">Ways to Watch</a>
+                    <a href="#">Corporate Information</a>
+                    <a href="#">Only on MovieMind2.0</a>
+                </div>
+                <div class="foot">
+                    <a href="#">Media Centre</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="footer-lang">
+                <div class="lang-box">
+                    <img src="assets/lang-image.svg" alt="">
+                    <select class="lang-select" aria-label="Language">
+                        <option value="en">English</option>
+                        <option value="hi">हिन्दी</option>
+                    </select>
+                </div>
+            </div>
+            <p>MovieMind2.0 India</p>
+            <p id="para">This page is built by Debayan Kundu.</p>
+        </footer>
+    </div>
+
+    <!-- Auth modal -->
+    <div class="modal" id="authModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+            <button class="modal-close" id="authClose" aria-label="Close">&times;</button>
+            <h2 id="authTitle">Sign In</h2>
+            <form id="authForm" novalidate>
+                <input type="email" id="authEmail" placeholder="Email address" autocomplete="email" required>
+                <input type="password" id="authPassword" placeholder="Password" autocomplete="current-password" required>
+                <div class="form-error" id="authError" role="alert"></div>
+                <button class="btn red-sm full" id="authSubmit" type="submit">Sign In</button>
+            </form>
+            <p class="switch">
+                <span id="authSwitchText">New to MovieMind2.0?</span>
+                <a href="#" id="authSwitch">Sign up now</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Trailer modal -->
+    <div class="modal" id="trailerModal" hidden>
+        <div class="trailer-card" role="dialog" aria-modal="true" aria-labelledby="trailerTitle">
+            <div class="trailer-top">
+                <div class="trailer-top-info">
+                    <span class="top-pill">OFFICIAL TRAILER</span>
+                    <span class="trailer-meta" id="trailerMeta"></span>
+                </div>
+                <button class="modal-close trailer-close" id="trailerClose" aria-label="Close trailer">&times;</button>
+            </div>
+            <div class="trailer-frame-wrap">
+                <iframe id="trailerFrame" title="Movie Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+            <div class="trailer-footer">
+                <div>
+                    <h2 id="trailerTitle"></h2>
+                    <p id="trailerDesc"></p>
+                </div>
+                <div class="trailer-actions">
+                    <button class="btn dark-btn" id="trailerWatchlistBtn" hidden>+ My List</button>
+                    <a class="btn red" id="trailerExternal" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signed-in view -->
+    <div class="app" id="app" hidden>
+        <div class="app-bar">
+            <a class="logo" href="/">MOVIEMIND<span>2.0</span></a>
+            <div class="nav-right">
+                <span class="who" id="whoami"></span>
+                <button class="btn red" id="signOutBtn">Sign Out</button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="title" id="welcome">Welcome</div>
+            <form class="search-form app-search-form" id="appSearchForm" role="search">
+                <input type="search" id="appSearchInput" placeholder="Search old or new movies & trailers (e.g. Amazing Spider-Man, Inception)..." aria-label="Search movies and trailers">
+                <button class="btn red search-btn" type="submit">Search</button>
+                <button class="btn dark-btn search-clear" id="appSearchClear" type="button" hidden>Clear</button>
+            </form>
+            <div class="search-results" id="appSearchResults" hidden>
+                <div class="section-head">
+                    <div class="title sub" id="appSearchHeading">Search Results</div>
+                    <span class="hint">Click any movie to watch trailer</span>
+                </div>
+                <div class="grid search-grid" id="appSearchGrid"></div>
+            </div>
+            <div class="section-head">
+                <div class="title sub">Latest Movies (2026)</div>
+                <span class="hint">Click any movie to watch trailer</span>
+            </div>
+            <div class="grid latest-grid" id="appLatestGrid"></div>
+        </div>
+        <div class="container">
+            <div class="section-head">
+                <div class="title sub">Trending Now</div>
+                <span class="hint">Click any movie to watch trailer</span>
+            </div>
+            <div class="grid" id="appGrid"></div>
+        </div>
+        <div class="container">
+            <div class="section-head">
+                <div class="title sub">Classic &amp; Old Movies</div>
+                <span class="hint">Click any movie to watch trailer</span>
+            </div>
+            <div class="grid latest-grid" id="appClassicsGrid"></div>
+        </div>
+        <div class="container">
+            <div class="title sub">My List</div>
+            <div class="grid" id="myList"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

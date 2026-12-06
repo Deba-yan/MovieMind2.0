@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "id": "a4240e90-ad5c-4d3f-a857-c35602be4a2f",
+      "email": "demo@moviemind.in",
+      "passwordHash": "pbkdf2$2cda60d742bd543d7ca4440084620ace$1df9e0cab11e1c46fb5b16783bbe64801ee039c7742796902cadb013feb5e6d2",
+      "createdAt": "2026-12-06T16:08:01.658675+00:00",
+      "watchlist": [
+        "latest-1"
+      ]
+    }
+  ],
+  "leads": []
+}
